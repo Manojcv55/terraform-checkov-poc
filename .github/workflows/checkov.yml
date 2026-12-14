@@ -1,0 +1,48 @@
+
+name: Checkov Security Scan
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  checkov-scan:
+    name: Terraform Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Checkov
+        run: pip install checkov
+
+      - name: Run Checkov Scan
+        run: |
+          checkov -d . \
+            --framework terraform \
+            --output json \
+            --output-file-path console,checkov-report.json
+        continue-on-error: true
+
+      - name: Upload Checkov JSON Report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: checkov-security-report
+          path: checkov-report.json
+          if-no-files-found: warn
+          retention-days: 30
