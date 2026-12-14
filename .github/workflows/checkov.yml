@@ -1,11 +1,9 @@
-
 name: Checkov Security Scan
 
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
@@ -34,8 +32,9 @@ jobs:
         run: |
           checkov -d . \
             --framework terraform \
+            --output cli \
             --output json \
-            --output-file-path console,checkov-report.json
+            --output-file-path console,.
         continue-on-error: true
 
       - name: Upload Checkov JSON Report
@@ -43,6 +42,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: checkov-security-report
-          path: checkov-report.json
+          path: results_json.json
           if-no-files-found: warn
           retention-days: 30
