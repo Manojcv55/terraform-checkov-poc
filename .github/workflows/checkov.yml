@@ -30,11 +30,8 @@ jobs:
 
       - name: Run Checkov Scan
         run: |
-          checkov -d . \
-            --framework terraform \
-            --output cli \
-            --output json \
-            --output-file-path console,.
+          checkov -d . --framework terraform --output json --soft-fail > checkov-report.json
+          ls -lh checkov-report.json
         continue-on-error: true
 
       - name: Upload Checkov JSON Report
@@ -42,6 +39,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: checkov-security-report
-          path: results_json.json
+          path: checkov-report.json
           if-no-files-found: warn
           retention-days: 30
