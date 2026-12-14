@@ -1,0 +1,22 @@
+
+# Terraform working directory
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform variable values
+*.tfvars
+*.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Sensitive local files
+*.pem
+*.key
+
+# Keep provider lock file tracked
+!.terraform.lock.hcl
